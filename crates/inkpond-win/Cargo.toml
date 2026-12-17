@@ -1,0 +1,31 @@
+[package]
+name = "inkpond-win"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "inkpond"
+path = "src/main.rs"
+
+[dependencies]
+inkpond-core = { version = "0.1.0", path = "../inkpond-core" }
+# Plain FFI declarations; they also type-check on Linux (`--cfg inkpond_check`), which keeps
+# the Win32 layer under clippy in every CI job.
+windows-sys = { version = "0.101.0", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Power",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[lints]
+workspace = true
