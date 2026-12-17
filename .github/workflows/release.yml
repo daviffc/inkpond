@@ -1,0 +1,27 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --workspace
+      - run: cargo build --release -p inkpond-win
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item target/release/inkpond.exe, examples/inkpond.toml, LICENSE, README.md dist/
+          Compress-Archive -Path dist/* -DestinationPath inkpond-windows-x64.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: inkpond-windows-x64.zip
+          generate_release_notes: true
