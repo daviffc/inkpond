@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/inkpond-core"]
+members = ["crates/inkpond-core", "crates/inkpond-preview"]
 
 [workspace.package]
 version = "0.1.0"
