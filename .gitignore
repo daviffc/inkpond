@@ -1,0 +1,5 @@
+/target
+*.png
+!docs/*.png
+/bench*.txt
+/target-check
