@@ -1,0 +1,58 @@
+# Example configuration. On Windows the live file is %APPDATA%\inkpond\inkpond.toml
+# and saved changes are applied within a second. Every key is optional.
+
+fps = 24          # 1..=60, frame cap while the desktop is visible
+seed = 7          # same seed, same pond
+
+[render]
+scale = 1         # 1..=4, integer scale of the 8x8 glyphs
+line_gap = 4      # pixels between text rows, before scaling
+
+[pond]
+koi = 7
+speed = 7.0       # cells per second
+koi_length = 28.0 # cells
+lily_pads = 5
+ripples = 0.35    # 0 = still water
+water_interval_ms = 400
+
+[theme]
+preset = "midnight"   # midnight | paper | moss
+# background = "#0b0f14"
+# water = "#1d3a4a"
+# text = "#e8e3d9"
+# koi = [["#f2efe8", "#d9482b"], ["#e8a93a", "#f6d27a"]]
+
+[power]
+pause_on_fullscreen = true  # games, videos and presentations get the CPU back
+battery_fps = 10            # 0 pauses on battery
+
+[taskbar]
+mode = "off"        # off | clear | tint | blur | acrylic
+color = "#0b0f14"
+opacity = 160       # 0..=255, used by tint, blur and acrylic
+
+[[widgets]]
+kind = "clock"      # clock | date | text | stats
+anchor = "top-right"
+offset = [-4, 3]
+big = true
+fill = "#"
+seconds = false
+hour12 = false
+
+[[widgets]]
+kind = "date"
+anchor = "top-right"
+offset = [-4, 13]
+
+[[widgets]]
+kind = "stats"
+anchor = "bottom-left"
+offset = [3, -3]
+
+[[widgets]]
+kind = "text"
+text = "breathe."
+anchor = "bottom-right"
+offset = [-4, -3]
